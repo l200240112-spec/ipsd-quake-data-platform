@@ -42,3 +42,12 @@ airflow standalone
 PySpark memerlukan Java (`java -version`). Window bisa diubah lewat `WINDOW_START` dan `WINDOW_END`.
 
 Setelah mengubah `pipeline.py`, jalankan `python build_nb.py` agar notebook ikut diperbarui.
+
+## Spark dan warehouse (Role 2)
+
+- Quality gate memisahkan record yang ditolak ke `rejected_events` beserta alasannya.
+- `fact_earthquake` di-upsert berdasarkan `event_id`, sehingga re-run tidak membuat duplikat.
+- Empat tabel summary dihitung ulang dari seluruh fact table.
+- Setiap run dicatat di `pipeline_run_audit`.
+
+Hasil uji window 1–14 Desember 2026: 5.520 raw, 5.260 clean, 260 ditolak, 0 duplikat.
