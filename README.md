@@ -51,3 +51,11 @@ Setelah mengubah `pipeline.py`, jalankan `python build_nb.py` agar notebook ikut
 - Setiap run dicatat di `pipeline_run_audit`.
 
 Hasil uji window 1–14 Desember 2026: 5.520 raw, 5.260 clean, 260 ditolak, 0 duplikat.
+
+## Dashboard dan deployment (Role 3)
+
+- `app.py` membaca Supabase lewat Session Pooler, dengan kredensial dari Streamlit Secrets.
+- Filter: tanggal dan jam UTC, wilayah, magnitudo, kedalaman, flag tsunami, level alert, dan tipe event.
+- Tampilan: KPI, tren, distribusi, wilayah dan peta episentrum, data explorer, serta riwayat run.
+- Data di-cache 10 menit dan bisa dimuat ulang dengan tombol di sidebar.
+
