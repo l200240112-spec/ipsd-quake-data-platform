@@ -43,6 +43,15 @@ PySpark memerlukan Java (`java -version`). Window bisa diubah lewat `WINDOW_STAR
 
 Setelah mengubah `pipeline.py`, jalankan `python build_nb.py` agar notebook ikut diperbarui.
 
+## Ingestion window UTC (Role 1)
+
+- Window memakai batas UTC ISO-8601: START ikut dihitung, END tidak.
+- Rentang dipecah per hari, lalu tiap hari dipaginasi dengan offset (5.000 event per halaman).
+- Request memakai timeout 30 detik dan dicoba hingga 4 kali untuk timeout, gangguan koneksi, HTTP 429, dan 5xx.
+- GeoJSON diratakan menjadi 13 kolom bertipe string sebelum dibaca Spark.
+
+Hasil uji window: 1–28 Desember 2026 menghasilkan 9.328 event mentah, diperluas ke 1–29 Desember menjadi 9.327.
+
 ## Spark dan warehouse (Role 2)
 
 - Quality gate memisahkan record yang ditolak ke `rejected_events` beserta alasannya.
