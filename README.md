@@ -68,3 +68,4 @@ Hasil uji window 1–14 Desember 2026: 5.520 raw, 5.260 clean, 260 ditolak, 0 du
 - Tampilan: KPI, tren, distribusi, wilayah dan peta episentrum, data explorer, serta riwayat run.
 - Data di-cache 10 menit dan bisa dimuat ulang dengan tombol di sidebar.
 
+APLIKASI: https://ipsd-quake-data-platform.streamlit.app/
